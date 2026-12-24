@@ -26,12 +26,12 @@ declare const __PLUGIN_VERSION__: string
 declare function __sonaLoadBundledCore(): SonaCoreModule
 
 const BUNDLED_VERSION = __PLUGIN_VERSION__
-const CDN_BASE = 'https://cdn.jsdelivr.net/gh/WJZ-P/sona'
+const CDN_BASE = 'https://cdn.jsdelivr.net/gh/0e8/sona'
 /**
  * Preferred: fetch the latest Release tag via the GitHub API, then fetch the manifest under that tag.
  * Every version has a new URL, so it is unaffected by jsDelivr caching.
  */
-const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/WJZ-P/sona/releases/latest'
+const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/0e8/sona/releases/latest'
 const getTagManifestUrl = (tag: string) => `${CDN_BASE}@${tag}/core-manifest.json`
 /**
  * Fallback: the manifest on the main branch. jsDelivr caches "which commit main points to" (up to ~12 hours, purge cannot clear it),

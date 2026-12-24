@@ -83,7 +83,6 @@ Sona focuses on practical quality-of-life improvements: champion select tools, m
 |:---:|---|---|
 | ⚡ | **Auto Accept** | Automatically accepts queue pop, with an optional random delay and the ability to decline after accepting. |
 | 🎯 | **Auto Pick / Auto Ban Queue** | Configure multiple candidate champions; unavailable ones are skipped by priority. Auto pick can either lock in or only hover, and is skipped when you are autofilled in ranked. |
-| 🔄 | **ARAM Bench No Cooldown** | Removes bench swap cooldown in ARAM. |
 | 🔵 | **Side Indicator** | Reports whether your team is blue side or red side in champion-select chat. |
 | 📊 | **Deadweight Detector** | Uses matches from the current mode to calculate win rate, KDA, and a `3.0-16.0` overall rating (Hextech ARAM uses a `1000-4000` Hextech ARAM rating instead, also shown above teammate names), ranks teammates into tiers, and posts the result to chat (visible to yourself only, or to the whole team). |
 | 🌟 | **Champion Select Assist** | Adds 5 win-rate particle tiers to teammate portraits, shows win rate and KDA, and opens match history on click. |
@@ -135,7 +134,6 @@ Sona focuses on practical quality-of-life improvements: champion select tools, m
 | 🎏 | **Custom Banner** | Locally display any challenge banner (visible only to you). |
 | 👥 | **Premade Friend Marker** | Marks friends in the same premade with matching colors. |
 | ⏱️ | **Enhanced Friend Status** | Shows in-game friends' mode and elapsed game time in the social sidebar. |
-| 🎭 | **Rank Disguise** | Disguise the rank shown in friend cards (visible to friends), with one-click restore. |
 | 🚫 | **Remove Crest** | Remove profile crest decoration. |
 | 🏅 | **Remove Challenge Badges** | Clear all three challenge badge slots under your profile icon in one click. |
 | 🧹 | **Reset Avatar** | Restore the default client avatar. |
@@ -170,7 +168,6 @@ Sona focuses on practical quality-of-life improvements: champion select tools, m
 | 🎁 | **Battle Pass Rewards** | Review pending choice rewards and claim only the items you select, or claim everything in one click. |
 | 🪟 | **Window Effects** | Blur-behind, acrylic, unified, mica (Win11), and transparent window effects. |
 | ✨ | **Global Particles** | Adds star-like particles to the client background. |
-| 🏆 | **2026 Year in Review** | Generates a yearly report from the panel sidebar, switchable between All Year, Rift and Hextech ARAM: yearly persona, yearly totals, monthly footprint, signature champion, highlight moments, late-night games and your grindiest day, premade partners, plus mode distribution (All Year), role distribution with CS and vision (Rift), and Hextech ARAM rating and Hextech augments (Hextech ARAM). |
 | 🔔 | **Auto Update** | Checks for a new version in the background after startup and downloads it automatically; restart the client with Ctrl+Enter to apply. Broken versions roll back automatically. Can be turned off in Settings. |
 | 🔧 | **Debug Panel** | LCU, chat, replay, builds, status-payload inspection, and mock game-analysis tools for advanced users. |
 
@@ -187,7 +184,6 @@ Sona focuses on practical quality-of-life improvements: champion select tools, m
 | 🗂️ | **Game Mode Filter** | Hides unwanted queue entries from the PvP mode-selection page. |
 | 🧹 | **Client UI Cleanup** | Can hide the TFT entry, Classic mode entry, right-navbar labels, and esports broadcast popup. |
 | 🎨 | **Restore Chromas Tab** | Restores the hidden Chromas sub-tab on supported collection pages. |
-| 🌐 | **Internationalization** | Supports Simplified Chinese, English, and automatic language detection. |
 | 🔄 | **Self-healing DOM** | Re-applies every injection automatically after the client's Ember.js re-renders. |
 
 </details>
@@ -291,7 +287,7 @@ Sona focuses on practical quality-of-life improvements: champion select tools, m
    - **Tools** — match, build, match-history, social, and interface features
    - **Beautify** — wallpapers, glass effects, navbar styling, custom avatars, flowing names, and asset management
    - **Rewards** — claim pending battle pass rewards
-   - **Settings** — language, hotkey, hiding the entry icon, global particles, and developer mode
+   - **Settings** — hotkey, hiding the entry icon, global particles, and developer mode
 4. Settings are saved automatically and restored on next launch.
 
 ## Notes
@@ -302,7 +298,6 @@ Sona focuses on practical quality-of-life improvements: champion select tools, m
 4. Build recommendations use third-party data sources such as OP.GG and ARAM.GG.
 5. Match history prefers the SGP API and falls back to the client's native endpoint when SGP is unavailable; some regions or client states may still fail to return data.
 6. Settings backups are stored in Sona's DataStore and scoped per account (PUUID).
-7. Rank disguise only affects friend-card display and does not alter real ranked data.
 
 ## Architecture
 
@@ -341,7 +336,7 @@ Core modules:
 - XHR rules: request rewrite rules installed during `init`, e.g. blocking client ad popups.
 - `SonaStore`: typed configuration, DataStore persistence, and change listeners.
 - Feature modules: independent lifecycle units driven by store toggles.
-- Lightweight i18n: dictionary-based Chinese/English translations; `auto` follows the client's `html lang`.
+- Lightweight i18n: dictionary-based English translations.
 
 </details>
 
@@ -362,7 +357,7 @@ sona/
 │   ├── shell/                         # Hot-update shell: picks / runs the core, downloads updates, rolls back
 │   ├── index.tsx                      # Core entry (init / load lifecycle)
 │   ├── App.tsx                        # Main app (sidebar + page routing)
-│   ├── i18n/                          # Lightweight i18n (zh / en / auto)
+│   ├── i18n/                          # Lightweight i18n (English)
 │   ├── data/
 │   │   └── champion-balance.json      # Per-mode balance data (synced by CI)
 │   ├── lib/
@@ -379,7 +374,6 @@ sona/
 │   │   ├── aramgg-api.ts              # ARAM.GG Hextech ARAM data
 │   │   ├── player-strength-score.ts   # Scoring for Deadweight Detector / match analysis
 │   │   ├── hex-mayhem-score.ts        # Hextech ARAM "Hextech ARAM rating" scoring algorithm
-│   │   ├── annual-report.ts           # Data fetching and stats for Year in Review (All Year / Rift / Hextech ARAM)
 │   │   ├── champ-select-puuid.ts      # PUUID recovery in anonymous champ select
 │   │   ├── image-hosting-service.ts   # Image hosting for custom avatars
 │   │   ├── update-checker.ts          # Release update checker

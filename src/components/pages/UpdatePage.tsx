@@ -4,9 +4,6 @@ import { checkForUpdates, getReleasePageUrl, getUpdateState, onUpdateStateChange
 import { useI18n } from '@/i18n'
 import '@/styles/UpdatePage.css'
 
-const GROUP_FILE_URL = ''
-const QUARK_URL = 'https://pan.quark.cn/s/72e3caf2e3d9'
-
 function formatPublishedDate(value: string): string {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return value
@@ -60,12 +57,6 @@ export function UpdatePage() {
             <div className="sona-update-actions">
               <SonaButton variant="primary" onClick={() => openUrl(info.releaseUrl || getReleasePageUrl())}>
                 {t('update.openRelease')}
-              </SonaButton>
-              <SonaButton onClick={() => openUrl(GROUP_FILE_URL)} disabled={!GROUP_FILE_URL}>
-                {t('update.groupFile')}
-              </SonaButton>
-              <SonaButton onClick={() => openUrl(QUARK_URL)} disabled={!QUARK_URL}>
-                {t('update.quark')}
               </SonaButton>
               <SonaButton onClick={() => skipUpdateVersion(info.latestVersion)}>
                 {t('update.skipVersion', { version: info.latestVersion })}

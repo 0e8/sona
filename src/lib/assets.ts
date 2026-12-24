@@ -134,7 +134,7 @@ let championBalanceMeta: ChampionBalanceMeta & { loadedFrom?: 'bundled' | 'cdn' 
  * The same JSON that the GitHub Action (update-balance.yml) commits to main after parsing the Wiki, distributed via jsDelivr.
  * jsDelivr edge caches for 12 hours; the Action actively purges after pushing.
  */
-const CHAMPION_BALANCE_CDN_URL = 'https://cdn.jsdelivr.net/gh/WJZ-P/sona@main/src/data/champion-balance.json'
+const CHAMPION_BALANCE_CDN_URL = 'https://cdn.jsdelivr.net/gh/0e8/sona@main/src/data/champion-balance.json'
 const CHAMPION_BALANCE_CDN_TIMEOUT_MS = 10_000
 
 let initialized = false

@@ -47,6 +47,8 @@
   backdrop-filter: blur(2px);
   animation: sona-modal-overlay-in 0.2s ease-out;
   pointer-events: auto;
+  /* Portals mount on body; keep the League Client's body font (Spiegel) here too */
+  font-family: var(--font-body, 'Spiegel', 'Segoe UI', Roboto, sans-serif);
 }
 
 .sona-modal-overlay,

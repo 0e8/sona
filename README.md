@@ -102,7 +102,6 @@
 |:----:|------|------|
 | ⚡ | **Auto Accept Match** | Automatically accepts when a match is found, with a configurable random delay, and still lets you click Decline after accepting |
 | 🎯 | **Auto Pick / Auto Ban Queue** | Configure multiple candidate champions, with unavailable ones skipped by priority; auto pick can either "pick and lock" or "hover only", and is skipped when you are autofilled in Ranked |
-| 🔄 | **ARAM No-Cooldown Champion Swaps** | Removes the swap cooldown for shared-pool champions, so you can swap to a champion you want at any time |
 | 🔵 | **Blue/Red Side Indicator** | Announces which side your team is on in team chat when you enter champion select |
 | 📊 | **Deadweight Detector** | Looks up teammates' recent matches for the current mode, calculating win rate, KDA, and a `3.0-16.0` overall rating (Hextech ARAM uses a `1000-4000` Hextech ARAM rating instead, shown above teammate names), then assigns a team-relative tier — Thoroughbred / Top Horse / Mid Horse / Low Horse / Pure Deadweight — and posts it to chat, visible either to you only or to the whole team |
 | 🌟 | **Champion Select Enhancement** | Adds 5 tiers of particle effects to teammate portraits based on win rate, shows win rate and KDA at the bottom; click a teammate's portrait to view detailed match history |
@@ -154,7 +153,6 @@
 | 🎏 | **Custom Challenge Banner** | Pick any banner on the Challenges identity page to display locally (visible only to you), including ranked banners and banners you don't own |
 | 👥 | **Premade Friend Markers** | Friends in the same match are marked in the same color, so you can see at a glance who is queued together |
 | ⏱️ | **Enhanced In-game Friend Status** | The friends list on the right shows in-game friends' mode and live match duration |
-| 🎭 | **Rank Disguise** | Disguise the rank shown on your friends-list card (visible to friends), choose anything from Iron to Challenger, and restore your real rank in one click |
 | 🚫 | **Remove Avatar Border** | Removes avatar frame decorations in one click for a clean avatar |
 | 🏅 | **Remove Identity Badges** | Clears all three challenge badge display slots below your avatar in one click |
 | 🧹 | **Remove Avatar** | Restores the client's default Summoner icon in one click |
@@ -189,7 +187,6 @@
 | 🎁 | **Pass Reward Claiming** | Lists all pending reward choices; tick rewards to claim according to reward rules, or "Claim All" in one click |
 | 🪟 | **Window Effects** | Frosted glass, acrylic, unified, mica (Win11), transparent, and other window visual effects |
 | ✨ | **Global Particle Beautification** | Adds a starry particle background effect to the client |
-| 🏆 | **2026 Year in Review** | Generate a yearly report in one click from the panel sidebar, switchable between three views — "All Year / Rift / Hextech ARAM": yearly persona, yearly totals, monthly footprint, signature champion, highlight moments, late-night games and your grindiest day, premade partners; the All Year summary includes mode distribution, the Rift summary includes role distribution with CS and vision, and the Hextech ARAM summary includes Hextech ARAM rating and Hextech augments |
 | 🔔 | **Automatic Hot Updates** | Checks for new versions in the background after startup and downloads them automatically; press Ctrl+Enter to restart the client and take effect. Broken versions roll back automatically, and it can be disabled in Settings |
 | 🔧 | **Developer Debug Panel** | A full set of LCU API debugging tools, including match history, chat, replays, builds, status message parsing, and match analysis simulation |
 
@@ -206,7 +203,6 @@
 | 🗂️ | **Game Mode Filter** | Hide queue entries you rarely play on the PvP page as needed |
 | 🧹 | **Client UI Cleanup** | Optionally hide the home page's Teamfight Tactics and Classic mode entries, the top-right navbar labels, and the esports broadcast popup |
 | 🎨 | **Restore Chromas Tab** | Restores the hidden "Chromas" sub-tab on the CN server Collection page |
-| 🌐 | **Multi-language Interface** | Supports Simplified Chinese, English, and automatically following the client language |
 | 🔄 | **DOM Self-healing** | Automatically restores all injected features after the client's Ember.js refreshes the DOM |
 
 </details>
@@ -345,7 +341,7 @@
    - **Tools** — toggles and settings for match, build, match history, social, and interface features
    - **Beautify** — home wallpaper, frosted glass, navbar, custom avatars, flowing names, and asset management
    - **Rewards** — claim pending pass rewards
-   - **Settings** — interface language, panel hotkey, hiding the entry icon, global particles, and Developer Mode
+   - **Settings** — panel hotkey, hiding the entry icon, global particles, and Developer Mode
 4. All settings are persisted automatically and restored on the next launch
 
 <br>
@@ -356,7 +352,7 @@
 
 2. **Client environment limitations** — The plugin runs in the League of Legends client's built-in browser and calls the LCU API directly via fetch, with no need to configure a port or token.
 
-3. **How it works** — Client control is done through the LCU API and DOM injection, without injecting into the game process; build data uses external data sources such as OP.GG and ARAM.GG. Rank disguise only affects the friends-list card and does not affect actual ranked data.
+3. **How it works** — Client control is done through the LCU API and DOM injection, without injecting into the game process; build data uses external data sources such as OP.GG and ARAM.GG.
 
 4. **Settings backup** — Backups are stored in Sona's DataStore, isolated per account by PUUID, so they aren't lost when the client restarts.
 
@@ -403,7 +399,7 @@ flowchart TD
 - **XHR rules** — request rewrite rules mounted during `init`, e.g. blocking the client's ad popup requests
 - **SonaStore** — in-memory cache + DataStore persistence + change listeners, for type-safe config management
 - **Feature-driven** — every feature is controlled by a store config toggle that turns it on / off automatically when the value changes
-- **Lightweight i18n** — dictionary-based Chinese / English translations; `auto` mode follows the client's `html lang`
+- **Lightweight i18n** — dictionary-based English translations
 
 </details>
 
@@ -420,7 +416,7 @@ sona/
 │   ├── shell/                         # Hot-update shell: selects / runs the core, downloads new versions in the background, rolls back on crash
 │   ├── index.tsx                      # Core entry (init / load lifecycle)
 │   ├── App.tsx                        # Main app (sidebar + page routing)
-│   ├── i18n/                          # Lightweight i18n (Chinese / English / follow client)
+│   ├── i18n/                          # Lightweight i18n (English dictionary)
 │   ├── data/
 │   │   └── champion-balance.json      # Per-mode champion balance data (auto-synced by CI)
 │   ├── lib/
@@ -437,7 +433,6 @@ sona/
 │   │   ├── aramgg-api.ts              # ARAM.GG Hextech ARAM data
 │   │   ├── player-strength-score.ts   # Rating algorithm for Deadweight Detector / match analysis
 │   │   ├── hex-mayhem-score.ts        # Hextech ARAM "Hextech ARAM rating" scoring algorithm
-│   │   ├── annual-report.ts           # Data fetching and stats for Year in Review (All Year / Rift / Hextech ARAM)
 │   │   ├── champ-select-puuid.ts      # PUUID recovery in anonymous champion select
 │   │   ├── image-hosting-service.ts   # Image hosting upload for custom avatars
 │   │   ├── update-checker.ts          # Version update checker
@@ -494,7 +489,6 @@ Welcome to join the community to discuss tips, report issues, or share suggestio
 <summary>Completed (32)</summary>
 
 - [x] **Auto Accept Matches**
-- [x] **ARAM No-Cooldown Champion Swaps**
 - [x] **Auto Pick / Auto Ban Champion Queue** (skips unavailable champions by priority)
 - [x] **Deadweight Detector** (automatic match lookup + overall rating + team ranking + chat post)
 - [x] **Champion Select Portrait Particle Effects** (5-tier win rate visual feedback)
@@ -507,7 +501,6 @@ Welcome to join the community to discuss tips, report issues, or share suggestio
 - [x] **Premade Friend Markers** (color grouping for friends in the same match)
 - [x] **Enhanced In-game Friend Status** (mode + live match duration)
 - [x] **Lobby Enhancement** (click avatar for match history + recent performance)
-- [x] **Rank Disguise**
 - [x] **Replay Download & Viewing**
 - [x] **Settings Backup / Restore** (general config + hotkeys, persisted in DataStore)
 - [x] **Enhanced Availability** (mobile / invisible + persisted restore)
@@ -523,7 +516,6 @@ Welcome to join the community to discuss tips, report issues, or share suggestio
 - [x] **Client UI Cleanup** (hide Teamfight Tactics / Classic mode / right navbar labels / esports broadcast popup)
 - [x] **Client Beautification** (home wallpaper / random wallpaper / frosted glass / navbar / custom avatars / flowing names)
 - [x] **Friends-visible Custom Avatars** (image hosting upload + zero-width character status sync + offline cache)
-- [x] **Multi-language Support** (Simplified Chinese / English / automatically follow client language)
 - [x] **Self-healing DOM Injection**
 
 </details>

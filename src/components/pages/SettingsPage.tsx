@@ -6,7 +6,7 @@ import { SonaButton } from '@/components/ui/SonaButton'
 import { store } from '@/lib/store'
 import { checkForUpdates, clearSkippedUpdateVersion } from '@/lib/update-checker'
 import { getShellEnv } from '@/lib/shell-env'
-import { useI18n, type SonaLocaleSetting } from '@/i18n'
+import { useI18n } from '@/i18n'
 import '@/styles/SettingsPage.css'
 
 declare const __PLUGIN_VERSION__: string
@@ -20,7 +20,7 @@ const hotkeyOptions = [
 ]
 
 export function SettingsPage() {
-  const { localeSetting, setLocaleSetting, t } = useI18n()
+  const { t } = useI18n()
   const [developerMode, setDeveloperMode] = useState(store.get('developerMode'))
   const [hotkey, setHotkey] = useState(store.get('hotkey'))
   const [hideSonaIcon, setHideSonaIcon] = useState(store.get('hideSonaIcon'))
@@ -28,11 +28,6 @@ export function SettingsPage() {
   const [skippedUpdateVersion, setSkippedUpdateVersion] = useState(store.get('skippedUpdateVersion'))
   const [dynamicCoreUpdate, setDynamicCoreUpdate] = useState(store.get('dynamicCoreUpdate'))
   const shellEnv = getShellEnv()
-  const localeOptions = [
-    { value: 'auto', label: t('settings.language.auto') },
-    { value: 'en-US', label: t('settings.language.enUS') },
-    { value: 'zh-CN', label: t('settings.language.zhCN') },
-  ]
 
   useEffect(() => {
     const unsubs = [
@@ -51,16 +46,6 @@ export function SettingsPage() {
       <h2 className="sona-settings-title">{t('settings.title')}</h2>
 
       <SettingGroup title={t('settings.group.general')}>
-        <SettingCard
-          title={t('settings.language.title')}
-          description={t('settings.language.description')}
-        >
-          <SonaSelect
-            options={localeOptions}
-            value={localeSetting}
-            onChange={(v) => setLocaleSetting(v as SonaLocaleSetting)}
-          />
-        </SettingCard>
         <SettingCard
           title={t('settings.hotkey.title')}
           description={t('settings.hotkey.description')}

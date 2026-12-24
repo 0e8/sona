@@ -18,7 +18,6 @@ import { updateAllowDeclineAfterAccept } from '@/lib/features/ready-check-contro
 import { updateHideEsportsPopup } from '@/lib/features/hide-esports-popup'
 import { updateDebugGameflow } from '@/lib/features/debug-gameflow'
 import { updateUnlockStatus } from '@/lib/features/unlock-status'
-import { updateBenchNoCooldown } from '@/lib/features/bench-no-cooldown'
 import { updateGlobalParticle } from '@/lib/features/global-particle'
 import { updateFriendSmartGroup } from '@/lib/features/friend-smart-group'
 import { updateEnhancedFriendGameStatus } from '@/lib/features/enhanced-friend-game-status'
@@ -26,7 +25,6 @@ import { updateLobbyMemberMatchHistory } from '@/lib/features/lobby-member-match
 import { updateAutoHonor } from '@/lib/features/auto-honor'
 import { updateAutoLockChampion } from '@/lib/features/auto-lock-champion'
 import { updateAutoBanChampion } from '@/lib/features/auto-ban-champion'
-import { applyRankDisguise, updateRankDisguise } from '@/lib/features/rank-disguise'
 import { updateCustomProfileBg } from '@/lib/features/profile-background'
 import { updateCustomBanner } from '@/lib/features/custom-banner'
 import { updateGameAnalysisPopup } from '@/lib/features/game-analysis-popup'
@@ -1174,9 +1172,6 @@ export function initFeatures() {
   updateUnlockStatus(store.get('unlockStatus'))
   store.onChange('unlockStatus', updateUnlockStatus)
 
-  updateBenchNoCooldown(store.get('benchNoCooldown'))
-  store.onChange('benchNoCooldown', updateBenchNoCooldown)
-
   updateAnalyzeTeamPower(store.get('analyzeTeamPower'))
   store.onChange('analyzeTeamPower', updateAnalyzeTeamPower)
 
@@ -1261,14 +1256,6 @@ export function initFeatures() {
 
   updateAutoHonor(store.get('autoHonor'))
   store.onChange('autoHonor', updateAutoHonor)
-
-  // Rank disguise: apply automatically on startup and re-apply when config changes
-  updateRankDisguise(store.get('rankDisguise'))
-  store.onChange('rankDisguise', updateRankDisguise)
-  // Re-apply when queue/tier/division changes if the switch is on
-  store.onChange('rankQueue', () => { if (store.get('rankDisguise')) applyRankDisguise() })
-  store.onChange('rankTier', () => { if (store.get('rankDisguise')) applyRankDisguise() })
-  store.onChange('rankDivision', () => { if (store.get('rankDisguise')) applyRankDisguise() })
 
   updateAutoLockChampion(store.get('autoLockChampion'))
   store.onChange('autoLockChampion', updateAutoLockChampion)

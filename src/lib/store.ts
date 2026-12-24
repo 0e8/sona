@@ -39,8 +39,6 @@ export interface SonaConfig {
   unlockStatus: boolean
   /** Unlock availability switching (takes over the client's status button, supports "Invisible/Mobile online", etc.) */
   unlockAvailability: boolean
-  /** ARAM bench swap with no cooldown */
-  benchNoCooldown: boolean
   /** Sidebar collapsed state */
   sidebarCollapsed: boolean
   /** Availability */
@@ -51,8 +49,6 @@ export interface SonaConfig {
   hotkey: string
   /** Hide the Sona entry icon next to the Play button */
   hideSonaIcon: boolean
-  /** UI language: auto=follow the client's html lang */
-  locale: 'auto' | 'zh-CN' | 'en-US'
   /** Sona version whose update prompt was skipped */
   skippedUpdateVersion: string | null
   /** Hot update: download the new core in the background, effective on next start (read by the shell, see src/shell) */
@@ -195,14 +191,6 @@ export interface SonaConfig {
   hideEsportsPopup: boolean
   /** Auto-honor after a match */
   autoHonor: boolean
-  /** Rank disguise toggle */
-  rankDisguise: boolean
-  /** Disguised queue */
-  rankQueue: string
-  /** Disguised tier */
-  rankTier: string
-  /** Rank disguise division */
-  rankDivision: string
   /** Auto-lock champion toggle */
   autoLockChampion: boolean
   /** Auto-lock target champion priority queue */
@@ -242,13 +230,11 @@ const DEFAULT_CONFIG: SonaConfig = {
   developerMode: false,
   unlockStatus: true,
   unlockAvailability: false,
-  benchNoCooldown: false,
   sidebarCollapsed: false,
   availability: 'chat',
   statusMessage: {},
   hotkey: 'F1',
   hideSonaIcon: false,
-  locale: 'en-US',
   skippedUpdateVersion: null,
   dynamicCoreUpdate: true,
   lastSeenVersion: null,
@@ -309,10 +295,6 @@ const DEFAULT_CONFIG: SonaConfig = {
   customBanner: false,
   customBannerSelection: null,
   autoHonor: false,
-  rankDisguise: false,
-  rankQueue: 'RANKED_SOLO_5x5',
-  rankTier: 'CHALLENGER',
-  rankDivision: 'I',
   autoLockChampion: false,
   autoLockChampionIds: [],
   autoLockInstant: true,

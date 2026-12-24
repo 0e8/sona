@@ -41,14 +41,14 @@ export function AboutPage() {
           </ul>
           <a
             className="sona-hex-card sona-hex-card-link"
-            href="https://github.com/WJZ-P/sona"
+            href="https://github.com/0e8/sona"
             target="_blank"
             rel="noopener noreferrer"
           >
             <span className="sona-hex-card-icon"><GitHubIcon /></span>
             <div className="sona-hex-card-text">
               <span className="sona-hex-card-label">GitHub</span>
-              <span className="sona-hex-card-value">WJZ-P/sona</span>
+              <span className="sona-hex-card-value">0e8/sona</span>
             </div>
           </a>
         </div>
@@ -60,7 +60,8 @@ export function AboutPage() {
       </div>
 
       <div className="sona-about-quote">
-        Made by WJZ_P with love ❤. 
+        Made by WJZ_P with love ❤. English fork by{' '}
+        <a href="https://github.com/0e8" target="_blank" rel="noopener noreferrer">0e8</a>.
         {/* But he has lost the one he loved. */}
       </div>
     </div>

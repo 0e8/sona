@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0
 
 ---
 
+## [1.17.0] - 2026-12-24
+
+### ✨ Added
+
+- **English fork** — Full English translation of the interface, comments, documentation, workflows, and build tooling. The plugin now uses English only.
+
+### ✨ Improved
+
+- **Client font** — Panel text now uses the League Client's own body font (Spiegel) instead of a system font stack.
+- **Fork updater** — Auto-update checks, hot updates, and champion balance data now come from this fork's GitHub repository (`0e8/sona`), and the update page links directly to GitHub Releases.
+- **About page** — The GitHub card now links to `0e8/sona`, and the footer credits `0e8`.
+
+### ✨ Removed
+
+- **2026 Year in Review** — Removed the annual report page, its sidebar entry, and its supporting data module.
+- **Rank Disguise** — Removed the feature and its settings.
+- **ARAM Bench No Cooldown** — Removed the feature and its setting.
+- **Chinese language** — Removed the Simplified Chinese locale and the language selector.
+
+---
+
 ## [1.16.1] - 2026-12-18
 
 ### 🐛 Bug Fixes

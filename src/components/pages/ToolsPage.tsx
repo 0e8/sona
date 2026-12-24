@@ -143,7 +143,6 @@ export function ToolsPage() {
   const [unlockStatus, setUnlockStatus] = useState(store.get('unlockStatus'))
   const [unlockAvailability, setUnlockAvailability] = useState(store.get('unlockAvailability'))
   const [unlockChromas, setUnlockChromas] = useState(store.get('unlockChromas'))
-  const [benchNoCooldown, setBenchNoCooldown] = useState(store.get('benchNoCooldown'))
   const [hideTFT, setHideTFT] = useState(store.get('hideTFT'))
   const [hideClassicMode, setHideClassicMode] = useState(store.get('hideClassicMode'))
   const [hideRightNavText, setHideRightNavText] = useState(store.get('hideRightNavText'))
@@ -179,9 +178,6 @@ export function ToolsPage() {
   const [customBanner, setCustomBanner] = useState(store.get('customBanner'))
   const [isRemovingCrest, setIsRemovingCrest] = useState(false)
   const [isRemovingChallengeBadges, setIsRemovingChallengeBadges] = useState(false)
-  const [rankQueue, setRankQueue] = useState(store.get('rankQueue'))
-  const [rankTier, setRankTier] = useState(store.get('rankTier'))
-  const [rankDivision, setRankDivision] = useState(store.get('rankDivision'))
   const [autoHonor, setAutoHonor] = useState(store.get('autoHonor'))
   const [autoLockChampion, setAutoLockChampion] = useState(store.get('autoLockChampion'))
   const [autoLockChampionIds, setAutoLockChampionIds] = useState(store.get('autoLockChampionIds'))
@@ -230,7 +226,6 @@ export function ToolsPage() {
       store.onChange('unlockStatus', setUnlockStatus),
       store.onChange('unlockAvailability', setUnlockAvailability),
       store.onChange('unlockChromas', setUnlockChromas),
-      store.onChange('benchNoCooldown', setBenchNoCooldown),
       store.onChange('hideTFT', setHideTFT),
       store.onChange('hideClassicMode', setHideClassicMode),
       store.onChange('hideRightNavText', setHideRightNavText),
@@ -266,9 +261,6 @@ export function ToolsPage() {
       store.onChange('autoLockChampionIds', setAutoLockChampionIds),
       store.onChange('autoBanChampion', setAutoBanChampion),
       store.onChange('autoBanChampionIds', setAutoBanChampionIds),
-      store.onChange('rankQueue', setRankQueue),
-      store.onChange('rankTier', setRankTier),
-      store.onChange('rankDivision', setRankDivision),
     ]
     return () => unsubs.forEach((fn) => fn())
   }, [])
@@ -508,15 +500,6 @@ export function ToolsPage() {
           <SonaSwitch
             checked={quickLobbyMode}
             onChange={(v) => { setQuickLobbyMode(v); store.set('quickLobbyMode', v) }}
-          />
-        </SettingCard>
-        <SettingCard
-          title={t('tools.benchNoCooldown.title')}
-          description={t('tools.benchNoCooldown.description')}
-        >
-          <SonaSwitch
-            checked={benchNoCooldown}
-            onChange={(v) => { setBenchNoCooldown(v); store.set('benchNoCooldown', v) }}
           />
         </SettingCard>
         <SettingCard
@@ -949,69 +932,6 @@ export function ToolsPage() {
             />
           </div>
         </SettingCard>
-      </SettingGroup>
-
-      <SettingGroup title={t('tools.group.rankDisguise')}>
-        <p className="sona-subtitle" style={{ marginBottom: 10 }}>{t('tools.rankDisguise.description')}</p>
-        <div className="sona-debug-actions" style={{ alignItems: 'center' }}>
-          <div style={{ minWidth: 140 }}>
-            <SonaSelect
-              options={[
-                { value: 'RANKED_SOLO_5x5', label: t('rank.queue.RANKED_SOLO_5x5') },
-                { value: 'RANKED_FLEX_SR', label: t('rank.queue.RANKED_FLEX_SR') },
-                { value: 'RANKED_FLEX_TT', label: t('rank.queue.RANKED_FLEX_TT') },
-                { value: 'RANKED_TFT', label: t('rank.queue.RANKED_TFT') },
-                { value: 'RANKED_TFT_DOUBLE_UP', label: t('rank.queue.RANKED_TFT_DOUBLE_UP') },
-                { value: 'RANKED_TFT_TURBO', label: t('rank.queue.RANKED_TFT_TURBO') },
-              ]}
-              value={rankQueue}
-              onChange={setRankQueue}
-            />
-          </div>
-          <div style={{ minWidth: 130 }}>
-            <SonaSelect
-              options={[
-                { value: 'CHALLENGER', label: t('rank.CHALLENGER') },
-                { value: 'GRANDMASTER', label: t('rank.GRANDMASTER') },
-                { value: 'MASTER', label: t('rank.MASTER') },
-                { value: 'DIAMOND', label: t('rank.DIAMOND') },
-                { value: 'EMERALD', label: t('rank.EMERALD') },
-                { value: 'PLATINUM', label: t('rank.PLATINUM') },
-                { value: 'GOLD', label: t('rank.GOLD') },
-                { value: 'SILVER', label: t('rank.SILVER') },
-                { value: 'BRONZE', label: t('rank.BRONZE') },
-                { value: 'IRON', label: t('rank.IRON') },
-              ]}
-              value={rankTier}
-              onChange={setRankTier}
-            />
-          </div>
-          <div style={{ minWidth: 80 }}>
-            <SonaSelect
-              options={[
-                { value: 'I', label: 'I' },
-                { value: 'II', label: 'II' },
-                { value: 'III', label: 'III' },
-                { value: 'IV', label: 'IV' },
-              ]}
-              value={rankDivision}
-              onChange={setRankDivision}
-            />
-          </div>
-          <SonaButton onClick={() => {
-            store.set('rankQueue', rankQueue)
-            store.set('rankTier', rankTier)
-            store.set('rankDivision', rankDivision)
-            store.set('rankDisguise', true)
-          }}>
-            {t('common.apply')}
-          </SonaButton>
-          <SonaButton onClick={() => {
-            store.set('rankDisguise', false)
-          }}>
-            {t('common.restore')}
-          </SonaButton>
-        </div>
       </SettingGroup>
 
       <SettingGroup title={t('tools.group.replay')}>
