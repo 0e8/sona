@@ -31,6 +31,9 @@
 }
 
 .sona-home-brand-text {
+  display: inline-block;
+  /* letter-spacing adds trailing space after the last letter; shift right to keep the word visually centered */
+  padding-left: 12px;
   font-size: 46px;
   font-weight: 800;
   letter-spacing: 12px;

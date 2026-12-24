@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0
 
 ---
 
+## [1.17.1] - 2026-12-24
+
+### 🐛 Bug Fixes
+
+- **Home page title** — "SONA" is now visually centered above the logo (compensated for letter-spacing trailing space).
+- **About page** — The GitHub card now bottom-aligns with the Loader card in the opposite column.
+
+### ✨ Improved
+
+- **README** — Rewritten as a concise, accurate guide for the English fork; removed obsolete upstream promotion, screenshots, and the redundant `README.en-US.md`.
+
+---
+
 ## [1.17.0] - 2026-12-24
 
 ### ✨ Added
